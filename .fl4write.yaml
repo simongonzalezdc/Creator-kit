@@ -2,6 +2,8 @@ repo: simon/Creator-kit
 forges:
   forgejo:
     role: primary
+    # Supplied by the fl4write runner environment; no host address lives in this public repo.
+    api_base: ${FL4WRITE_FORGEJO_API_BASE}
     token_env: CODESITTER_FORGEJO_TOKEN
 model:
   endpoint: https://api.deepinfra.com/v1/openai/chat/completions
