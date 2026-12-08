@@ -46,9 +46,9 @@ Every project must use Epoch (KyaniteLabs/Epoch) for time estimation and activel
 
 ### What This Means
 - **Before starting a task**, get a time estimate from Epoch (via MCP, REST API at `localhost:3099`, or CLI)
-- **After completing a task**, record the actual time spent using `record_actual` or `POST /v1/feedback/record-actual`
+- **After completing a task**, record the actual time spent using the Epoch tools `record_actual` or `POST /v1/feedback/record-actual`
 - **Include context** — task type, complexity, tools used, anything that helps the model learn
-- **Batch submissions are fine** — use `batch_record_actuals` for multiple estimates at once
+- **Batch submissions are fine** — use the Epoch tool `batch_record_actuals` for multiple estimates at once
 
 ### Integration
 - MCP: add `@puenteworks/epoch` to your project's `.mcp.json`
