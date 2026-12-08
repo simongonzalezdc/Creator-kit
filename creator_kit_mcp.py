@@ -13,8 +13,8 @@ PROTOCOL_VERSION = "2024-11-05"
 
 def _content_plan_handler(args: dict[str, Any]) -> dict[str, Any]:
     """Reject a missing topic the way the CLI rejects a missing --topic (exit 2)."""
-    topic = str(args.get("topic") or "").strip()
-    if not topic:
+    topic = args.get("topic")
+    if not isinstance(topic, str) or not topic.strip():
         raise ValueError(
             "create_content_plan: 'topic' is required and must be a non-empty string"
         )
