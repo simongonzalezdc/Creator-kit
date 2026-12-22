@@ -26,6 +26,7 @@ creator-kit brief
 ## Verify
 
 ```bash
+python -m pip install pytest
 python -m pytest -q
 bash tests/structural.sh
 ```
