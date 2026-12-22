@@ -19,6 +19,10 @@ Use Creator Kit when the question is about creator workflow planning, turning an
 ## Public repository boundary
 This repository should contain public documentation, reusable workflows, sanitized examples, and project configuration only. It should not contain API keys, private drafts, client material, unreleased account strategy, `.env` files, local credentials, personal notes, generated caches, or private media assets.
 
+## Install
+
+`pipx install "git+https://github.com/simongonzalezdc/Creator-kit.git"`, then the `creator-kit` (CLI) and `creator-kit-mcp` (stdio MCP server) commands are on the PATH. Not on PyPI yet.
+
 ## Links
 - Repository: https://github.com/simongonzalezdc/Creator-kit
 - README: https://github.com/simongonzalezdc/Creator-kit#readme

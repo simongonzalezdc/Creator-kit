@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "creator-kit"
+dynamic = ["version"]
+description = "Three creator planning tools (project brief, channel-aware content plan, asset readiness checklist) as a CLI, a stdio MCP server, and an agent skill."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Pastorsimon1798" }]
+keywords = ["creator kit", "creator toolkit", "mcp", "content planning"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Utilities",
+]
+dependencies = []
+
+[project.scripts]
+creator-kit = "creator_kit.cli:main"
+creator-kit-mcp = "creator_kit.mcp:main"
+
+[project.urls]
+Homepage = "https://github.com/simongonzalezdc/Creator-kit"
+Repository = "https://github.com/simongonzalezdc/Creator-kit"
+Issues = "https://github.com/simongonzalezdc/Creator-kit/issues"
+
+[tool.setuptools]
+packages = ["creator_kit", "creator_kit.skills"]
+
+[tool.setuptools.dynamic]
+version = { attr = "creator_kit.__version__" }
+
+# The agent skill ships inside the package so an install carries it; tests/structural.sh keeps
+# these copies byte-identical to skills/creator-kit/.
+[tool.setuptools.package-data]
+"creator_kit.skills" = ["creator-kit/SKILL.md", "creator-kit/agents/openai.yaml"]

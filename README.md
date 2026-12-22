@@ -19,8 +19,9 @@ Creator Kit is a public-safe workspace of reusable creator tools: a CLI, a stdio
 - `README.md` - public overview and discovery surface.
 - `llms.txt` - AI/agent navigation summary.
 - `docs/agent-law/` - agent operating rules and contribution boundaries.
-- `creator_kit_cli.py` - local CLI for briefs, content plans, and asset checklists.
-- `creator_kit_mcp.py` - stdio MCP server for agent hosts.
+- `creator_kit/` - the Python package: the three tools (`core.py`), the CLI (`cli.py`), the stdio MCP server (`mcp.py`), and a copy of the agent skill that ships with an install.
+- `pyproject.toml` - package metadata; installing it adds the `creator-kit` and `creator-kit-mcp` commands.
+- `creator_kit_cli.py`, `creator_kit_mcp.py` - thin shims so `python -m creator_kit_cli` and `python -m creator_kit_mcp` keep working from a source checkout.
 - `skills/creator-kit/SKILL.md` - public agent skill.
 - `GITHUB_GUARDIAN_AUDIT.md` - repository hygiene notes.
 - `.github/workflows/` - lightweight repository smoke and agent-law checks.
@@ -28,21 +29,26 @@ Creator Kit is a public-safe workspace of reusable creator tools: a CLI, a stdio
 ## Quick Start
 
 ```bash
-python -m creator_kit_cli brief
-python -m creator_kit_cli plan --topic "AI-assisted creator workflow" --audience "solo creators" --channel newsletter
-python -m creator_kit_cli checklist --asset-type "launch thread"
+pipx install "git+https://github.com/simongonzalezdc/Creator-kit.git"
+creator-kit brief
+creator-kit plan --topic "AI-assisted creator workflow" --audience "solo creators" --channel newsletter
+creator-kit checklist --asset-type "launch thread"
 ```
+
+No `pipx`? Inside a virtual environment, `pip install "git+https://github.com/simongonzalezdc/Creator-kit.git"` installs the same commands. The package is not on PyPI yet, so the install line points at the repository. To run from a checkout instead, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Agent Surfaces
 
 Creator Kit exposes three public agent surfaces, each covering the same three tools:
 
-- CLI: `python -m creator_kit_cli` with the subcommands `brief`, `plan` (requires `--topic`), and `checklist`.
-- MCP: `python -m creator_kit_mcp` starts a stdio MCP server with exactly three tools:
+- CLI: `creator-kit` with the subcommands `brief`, `plan` (requires `--topic`), and `checklist`.
+- MCP: `creator-kit-mcp` starts a stdio MCP server with exactly three tools:
   - `creator_kit_project_brief` — return the Creator-kit identity, surfaces, and workflow summary.
   - `create_content_plan` — create a content plan from a required `topic` plus optional `audience` and `channel`.
   - `asset_readiness_checklist` — return an asset readiness checklist for an optional `asset_type`.
-- Skill: [`skills/creator-kit/SKILL.md`](skills/creator-kit/SKILL.md) tells compatible agents when to use Creator Kit and how to preserve the creator's voice.
+- Skill: [`skills/creator-kit/SKILL.md`](skills/creator-kit/SKILL.md) tells compatible agents when to use Creator Kit and how to preserve the creator's voice. An install carries a byte-identical copy at `creator_kit/skills/creator-kit/SKILL.md` inside the package.
+
+From a source checkout the same surfaces are `python -m creator_kit_cli`, `python -m creator_kit_mcp` and `python -m creator_kit`.
 
 Example MCP config:
 
@@ -50,8 +56,7 @@ Example MCP config:
 {
   "mcpServers": {
     "creator-kit": {
-      "command": "python",
-      "args": ["-m", "creator_kit_mcp"]
+      "command": "creator-kit-mcp"
     }
   }
 }
@@ -141,7 +146,7 @@ Treat the README status section as the source of truth for maturity; this reposi
 
 ## Contributing
 
-Issues and PRs welcome on the canonical remote. Keep public docs free of secrets and machine-local paths.
+Issues and PRs welcome on the canonical remote. Keep public docs free of secrets and machine-local paths. To run from a checkout, build a release, or run the tests, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

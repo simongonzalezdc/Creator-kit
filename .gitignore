@@ -24,4 +24,6 @@ node_modules/
 dist/
 build/
 coverage/
+*.egg-info/
+__pycache__/
 *.log

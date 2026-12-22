@@ -1,0 +1,5 @@
+include CONTRIBUTING.md
+include llms.txt
+include creator_kit_cli.py creator_kit_mcp.py
+recursive-include tests *.py *.sh
+recursive-include skills *.md *.yaml

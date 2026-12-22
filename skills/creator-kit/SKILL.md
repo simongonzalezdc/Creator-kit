@@ -9,9 +9,9 @@ Use this skill when a task involves creator systems, content planning, asset pla
 
 ## Start Here
 
-- Read `../../README.md` for the current public surface.
-- Use the CLI for local planning: `python -m creator_kit_cli`.
-- Use the MCP server when an agent host should call creator workflow tools directly: `python -m creator_kit_mcp`.
+- Read the project README for the current public surface: https://github.com/simongonzalezdc/Creator-kit#readme (this skill also ships inside the installed package, byte-identical to the repository copy).
+- Use the CLI for local planning: `creator-kit` (from a source checkout: `python -m creator_kit_cli`).
+- Use the MCP server when an agent host should call creator workflow tools directly: `creator-kit-mcp` (from a source checkout: `python -m creator_kit_mcp`).
 
 ## Workflow
 
@@ -23,10 +23,12 @@ Use this skill when a task involves creator systems, content planning, asset pla
 
 ## CLI Examples
 
+After `pipx install "git+https://github.com/simongonzalezdc/Creator-kit.git"`:
+
 ```bash
-python -m creator_kit_cli brief
-python -m creator_kit_cli plan --topic "AI-assisted creator workflow" --audience "solo creators" --channel newsletter
-python -m creator_kit_cli checklist --asset-type "launch thread"
+creator-kit brief
+creator-kit plan --topic "AI-assisted creator workflow" --audience "solo creators" --channel newsletter
+creator-kit checklist --asset-type "launch thread"
 ```
 
 ## MCP Setup
@@ -35,8 +37,7 @@ python -m creator_kit_cli checklist --asset-type "launch thread"
 {
   "mcpServers": {
     "creator-kit": {
-      "command": "python",
-      "args": ["-m", "creator_kit_mcp"]
+      "command": "creator-kit-mcp"
     }
   }
 }
