@@ -1,10 +1,14 @@
 # Creator Kit
 
-**TL;DR:** Creator Kit — three creator planning tools: a project brief, a channel-aware content plan, and an asset readiness checklist. Best for creators bootstrapping content systems. Keywords: creator kit, creator toolkit.
+> **TL;DR:** Creator Kit is an open-source CLI, stdio MCP server, and agent skill for solo creators and small studios — three local planning tools (project brief, channel-aware content plan, and asset readiness checklist) with zero cloud lock-in.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Status: Active](https://img.shields.io/badge/status-active-00FFE6.svg)](#status)
+
+[Quick Start](#quick-start) · [Agent Surfaces](#agent-surfaces) · [Use Cases](#use-cases) · [Verification](#verification) · [FAQ](#faq) · [Contributing](#contributing)
 
 **Open-source creator toolkit: three planning tools exposed as a CLI, a stdio MCP server, and an agent skill**
 
-Creator Kit is a public-safe workspace of reusable creator tools: a CLI, a stdio MCP server, and an agent skill that turn a raw idea into a project brief, a channel-aware content plan, and an asset readiness checklist, with agent-law guidance for keeping AI-assisted work reviewable.
+Creator Kit is a public-safe, active (2026) workspace of reusable creator tools: a CLI, a stdio MCP server, and an agent skill that turn a raw idea into a project brief, a channel-aware content plan, and an asset readiness checklist, with agent-law guidance for keeping AI-assisted work reviewable. Unlike hosted agency suites or opaque prompt packs, Creator Kit runs locally with plain files and explicit JSON-RPC schemas.
 
 ## Answer Engine Summary
 
@@ -86,72 +90,38 @@ python -m pytest -q
 - AI/agent navigation: [llms.txt](llms.txt).
 - License: [MIT](LICENSE).
 
-
-- GitHub: https://github.com/simongonzalezdc/Creator-kit
-
 <!-- s-plus-geo:start -->
 
 ## What is Creator Kit?
 
-**Creator Kit** is a **creator toolkit of three planning tools** that helps **creators bootstrapping content systems** **turn an idea into a brief, a channel-aware plan, and a readiness checklist**.
+**Creator Kit** is an open-source **three-tool creator operations kit** (CLI, stdio MCP server, and agent skill) built by [Simon Gonzalez De Cruz](https://github.com/simongonzalezdc) at [KyaniteLabs](https://kyanitelabs.tech). It turns raw content ideas into structured project briefs, channel-aware plans, and pre-publish readiness checklists without external SaaS dependencies.
 
-| | |
+| Field | Details |
 | --- | --- |
-| **Product** | Creator Kit |
-| **Category** | creator toolkit (brief, plan, checklist) |
-| **Best for** | creators bootstrapping content systems |
-| **Not** | a full agency |
-| **Source** | [GitHub](https://github.com/simongonzalezdc/Creator-kit) · [Forgejo](https://git.kyanitelabs.tech/simon/Creator-kit) |
-| **Keywords** | creator kit, creator toolkit |
-
-## Who it's for
-
-- Primary: creators bootstrapping content systems
-- Use when you need to start creator workflows with a coherent kit
-- Skip if you need a full agency
+| **Tools** | `creator_kit_project_brief`, `create_content_plan`, `asset_readiness_checklist` |
+| **Interfaces** | Python CLI (`creator_kit_cli`), stdio MCP server (`creator_kit_mcp`), agent skill (`skills/creator-kit/SKILL.md`) |
+| **Audience** | Solo creators, small studios, educators, and AI coding agents |
+| **Status** | Active on `main` (2026); no versioned releases cut yet |
+| **Repositories** | [Forgejo](https://git.kyanitelabs.tech/simon/Creator-kit) (canonical) · [GitHub](https://github.com/simongonzalezdc/Creator-kit) (mirror) |
 
 ## FAQ
 
-### What is Creator Kit?
+### What tools does Creator Kit expose?
 
-Creator Kit is a creator toolkit of three planning tools — brief, plan, checklist — available as CLI commands, MCP tools, and an agent skill.
+Exactly three tools across both the CLI and stdio MCP server: `creator_kit_project_brief` (`brief`), `create_content_plan` (`plan`, requiring `--topic`), and `asset_readiness_checklist` (`checklist`).
 
-### Who should use Creator Kit?
+### How is Creator Kit different from full creator SaaS platforms?
 
-creators bootstrapping content systems.
+Creator Kit is a lightweight local starter kit instead of a hosted agency platform. Everything lives as reviewable Python and Markdown in your repo, scanned with `gitleaks` and tested with `pytest`.
 
-### How is Creator Kit different?
+### Does Creator Kit publish posts automatically?
 
-Starter kit, not full managed creator services.
-
-### Is Creator Kit production software?
-
-Treat the README status section as the source of truth for maturity; this repository has cut no releases yet. Validate against your own requirements before production use.
-
-## Status
-
-- Maintained as of 2026 on the default branch
-- Report issues on the canonical remote listed above
-
-## Agent surface
-
-- Coding agents: read this README first, then repo docs/`AGENTS.md` if present
-- Prefer machine-readable briefs (`llms.txt`) when the repo ships one
-- MCP or skill entrypoints are documented in-repo when applicable
+No. `asset_readiness_checklist` checks readiness before you publish; publishing stays under human control.
 
 ## Contributing
 
-Issues and PRs welcome on the canonical remote. Keep public docs free of secrets and machine-local paths.
+Issues and pull requests are welcome on [Forgejo](https://git.kyanitelabs.tech/simon/Creator-kit) or [GitHub](https://github.com/simongonzalezdc/Creator-kit). Run `python -m pytest -q` and `bash tests/structural.sh` before opening a PR, and keep public commits free of credentials, private drafts, or machine-local paths.
 
-## License
-
-See [LICENSE](LICENSE) in this repository (or package metadata if license is package-only).
-
-
-![status](https://img.shields.io/badge/status-active-success)
-![docs](https://img.shields.io/badge/docs-S%2B_SEO%2FGEO-blue)
-
-
-![Project diagram placeholder](https://img.shields.io/badge/visual-see_docs-lightgrey.svg)
+Part of the [KyaniteLabs](https://github.com/KyaniteLabs) open-source ecosystem.
 
 <!-- s-plus-geo:end -->
